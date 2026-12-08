@@ -5,7 +5,7 @@
 - 项目名称：`global_prompts`，依据仓库目录名推断；未找到 README 或包清单确认正式名称。
 - 项目用途与当前范围：维护供 AI 工作流使用的 Markdown 提示词，作为跨项目复用的公共提示词库。目前包括项目指导文档初始化流程、Orca 通用主编排流程、单元测试审核与清理，以及**第一层公共提示词**「目录代码审查与模块知识库」（`目录代码审查L1_主编排.md`）；其他目标或消费方待确定。
 - 本仓库自身的技术栈与运行环境：仓库内容为 Markdown 文档；未发现源代码、依赖清单、构建配置或仓库自身的程序运行环境，应用框架不适用。
-- 文档所描述的消费方运行环境：`启动主编排.md` 描述 Orca CLI 协调工作流，涉及 Git worktree、PowerShell 环境变量以及 worker 启动环境的模型配置。消费方默认值为 `WORKER_AGENT=codex`、`WORKER_WORKTREE=new-child`、`SNAPSHOT_DIR=tests/testdata/snapshots`；这些不代表本仓库自身环境。
+- 文档所描述的消费方运行环境：`启动主编排.md` 描述 Orca CLI 协调工作流，涉及 Git worktree、PowerShell 环境变量以及 worker 启动环境的模型配置。消费方默认值为 `WORKER_AGENT=command-code`、`WORKER_WORKTREE=new-child`、`SNAPSHOT_DIR=tests/testdata/snapshots`；这些不代表本仓库自身环境。
 - 主要入口与文档关系：`项目初始化提示词.md` 是生成项目 `AGENTS.md` / `CLAUDE.md` 的流程入口，其规则区是本指南规则区的上游母本；`启动主编排.md` 是 Orca 协调流程入口，说明任务派发、等待、验收和回收；`目录代码审查L1_主编排.md` 是**第一层公共提示词**，定义目录审查编排的通用流程，项目专属内容（单元组划分、路径、base ref、已知事实）拆到同目录的 `目录审查单元组划分_示例_dada-study-agent.md` 实例文件。`CLAUDE.md` 仅通过 `@AGENTS.md` 引用本指南，不能替代本指南独立使用。
 - 项目特有约束与已知限制：
   - 初始化提示词要求规则区原样写入生成项目的根 `AGENTS.md`；修改规则时，要同步维护母本及所有已生成项目中的规则区。
