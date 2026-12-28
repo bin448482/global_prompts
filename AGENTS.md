@@ -5,15 +5,15 @@
 - 项目名称：`global_prompts`，依据仓库目录名推断；未找到 README 或包清单确认正式名称。
 - 项目用途与当前范围：维护供 AI 工作流使用的 Markdown 提示词，作为跨项目复用的公共提示词库。目前包括项目指导文档初始化流程、Orca 通用主编排流程、单元测试审核与清理，以及**第一层公共提示词**「目录代码审查与模块知识库」（`目录代码审查L1_主编排.md`）；其他目标或消费方待确定。
 - 本仓库自身的技术栈与运行环境：仓库内容为 Markdown 文档；未发现源代码、依赖清单、构建配置或仓库自身的程序运行环境，应用框架不适用。
-- 文档所描述的消费方运行环境：`启动主编排.md` 描述 Orca CLI 协调工作流，涉及 Git worktree、PowerShell 环境变量以及 worker 启动环境的模型配置。消费方默认值为 `WORKER_AGENT=command-code`、`WORKER_WORKTREE=new-child`、`SNAPSHOT_DIR=tests/testdata/snapshots`；这些不代表本仓库自身环境。
-- 主要入口与文档关系：`项目初始化提示词.md` 是生成项目 `AGENTS.md` / `CLAUDE.md` 的流程入口，其规则区是本指南规则区的上游母本；`启动主编排.md` 是 Orca 协调流程入口，说明任务派发、等待、验收和回收；`目录代码审查L1_主编排.md` 是**第一层公共提示词**，定义目录审查编排的通用流程，项目专属内容（单元组划分、路径、base ref、已知事实）拆到同目录的 `目录审查单元组划分_示例_dada-study-agent.md` 实例文件。`CLAUDE.md` 仅通过 `@AGENTS.md` 引用本指南，不能替代本指南独立使用。
+- 文档所描述的消费方运行环境：`启动主编排.md` 描述 Orca CLI 协调工作流，涉及 Git worktree、PowerShell 环境变量以及 worker 启动环境的模型配置，消费方默认值为 `WORKER_AGENT=command-code`、`WORKER_WORKTREE=new-child`、`SNAPSHOT_DIR=tests/testdata/snapshots`；`单元测试审核与清理提示词（试用）.md` 的任务配置默认 `MODE=audit`、`WORKER_AGENT=codex`、`MAX_WORKERS=3`。这些不代表本仓库自身环境。
+- 主要入口与文档关系：`项目初始化提示词.md` 是生成项目 `AGENTS.md` / `CLAUDE.md` 的流程入口，其规则区是本指南规则区的上游母本；`启动主编排.md` 是 Orca 协调流程入口，说明任务派发、等待、验收和回收；`单元测试审核与清理提示词（试用）.md` 是单元测试审核与清理的 Orca 主编排入口；`目录代码审查L1_主编排.md` 是**第一层公共提示词**，定义目录审查编排的通用流程，项目专属内容（单元组划分、路径、base ref、已知事实）拆到同目录的 `目录审查单元组划分_示例_dada-study-agent.md` 实例文件，`示例_高质量模块文档_web-src-api.md` 是其质量基线示例。`CLAUDE.md` 仅通过 `@AGENTS.md` 引用本指南，不能替代本指南独立使用。
 - 项目特有约束与已知限制：
   - 初始化提示词要求规则区原样写入生成项目的根 `AGENTS.md`；修改规则时，要同步维护母本及所有已生成项目中的规则区。
   - Orca 流程仅在用户明确说“开始”“开始编排”或“开始执行”并提供目标和范围后启动。协调端不得指定或覆盖模型、传递 `--model` / `--effort` 等模型参数，也不得为 worker 指定、覆盖、复制、合并或修改模型配置，或为确认模型而读取配置文件；模型配置由用户在 worker 启动环境中自行维护，不是派发前置条件。
-  - 默认 worker agent 为 `command-code`，默认 worktree 为 `new-child`；worker 的实际 agent 或参数传递方式无法确认时，暂停派发并报告。
-  - `SNAPSHOT_DIR` 是相对消费方项目 Git 根的路径（默认 `tests/testdata/snapshots`），截图须提交进 Git，使 `new-child` worktree 可直接访问；协调端解析后传绝对路径，附加前必须确认文件可读，不得伪造路径，也不得回退到协调端自身仓库解析。
+  - `启动主编排.md` 流程默认 worker agent 为 `command-code`，默认 worktree 为 `new-child`；worker 的实际 agent 或参数传递方式无法确认时，暂停派发并报告。
+  - `SNAPSHOT_DIR` 是相对消费方项目 Git 根（即当前任务所属 worktree 的 Git 根）的路径（默认 `tests/testdata/snapshots`），截图须提交进 Git，使 `new-child` worktree 可直接访问；协调端解析后传绝对路径，附加前必须确认文件可读，不得伪造路径，也不得回退到协调端自身仓库解析。
   - Orca 流程禁止读取凭据、token、cookie、学习档案或敏感数据；失败、证据不足或验收未过时须保留现场，不得宣称成功或擅自释放、删除。
-  - 公共提示词分层：`目录代码审查L1_主编排.md` 是无项目专属内容的通用第一层；具体项目的单元组划分、路径、base ref 与已知事实只能落在 `目录审查单元组划分_示例_dada-study-agent.md` 实例文件，不得回写进第一层。实例文件中的组划分是起点建议，执行时仍须按代码事实复核。
+  - 公共提示词分层：`目录代码审查L1_主编排.md` 是无项目专属内容的通用第一层；具体项目的单元组划分、路径、base ref 与已知事实只能落在同结构的项目实例文件（当前为 `目录审查单元组划分_示例_dada-study-agent.md`），不得回写进第一层。实例文件中的组划分是起点建议，执行时仍须按代码事实复核。
   - `docs/` 存放技术说明与调研资料，不放历史问题清单（问题一旦修复，对应清单即失效，留着会误导读成「当前仍有该问题」）；提示词正文只维护在仓库根目录。
   - 目前未发现代码、消费方部署信息或使用团队说明；更广泛的消费方环境待确定。
 
@@ -21,7 +21,7 @@
 
 - `AGENTS.md`：本仓库指南，维护项目事实、根目录索引、全局规则和命令/验证说明。规则区原文来自 `项目初始化提示词.md`，该文件是母本。
 - `CLAUDE.md`：Claude 指导入口，仅包含 `@AGENTS.md`；规则与项目说明以本指南为准。
-- `启动主编排.md`：Orca coordinator 工作流提示词。规定待命和启动门槛、`WORKER_AGENT` / `WORKER_WORKTREE` / `SNAPSHOT_DIR` 默认值与命令默认 `--environment local`、模型配置由 worker 环境维护且不是派发前置条件、Task 字段、新 worktree 的 base ref 核对与固定、可选截图引用、事件等待与异常诊断、独立验收、合并后复验、release/rm 回收和失败时保留现场的条件；实际外部命令见第四部分。
+- `启动主编排.md`：Orca coordinator 工作流提示词。规定待命和启动门槛、`WORKER_AGENT` / `WORKER_WORKTREE` / `SNAPSHOT_DIR` 默认值与相关命令默认 `--environment local`、模型配置由 worker 环境维护且不是派发前置条件、Task 字段、新 worktree 的 base ref 核对与固定、可选截图引用、事件等待与异常诊断、独立验收、合并后复验、release/rm 回收和失败时保留现场的条件；实际外部命令见第四部分。
 - `项目初始化提示词.md`：项目指导文档初始化入口及规则区母本。规定项目事实核查、逐目录文档覆盖、敏感信息限制、规则逐字复制及校验脚本。
 - `单元测试审核与清理提示词（试用）.md`：可跨项目复用的 Orca 主编排提示词，面向 Python 并可按现有工具调整。配置目标项目、audit/cleanup 模式、worker agent 与并发上限；规定基线先行、按模块分配独立 worktree、文件写入 owner 与共享文档冲突、依赖 DAG、后继 worktree 输入版本、Task 模板、事件处理、验收集成及回收；内含无效验证、重复场景、薄弱断言、稳定性与结构审核标准，语义清理和纯拆分分别验收。仅在用户明确启动后编排，不连接真实设备。
 - `目录代码审查L1_主编排.md`：**第一层公共提示词**，定义「目录代码审查与模块知识库」的通用编排流程。规定全局配置（7 项，均有实际消费点）、P1/P2/P3 优先级、写隔离与读不隔离的区别、`current` 仅限单 Task、待命闸门、启动序列（Run → 基线 → 单元组 → G0 门 → worktree → Task → 派发）、审查单元组划分与并行/串行规则、预创建 worktree 校验、Task 规格模板与命令序列、`PROJECT_DOC` 的 C1-C4 核心区块与条件区块、渐进更新与重建、符号锚点（不写行号）、索引与审查结论物理分离、单 Task 验收判据、合并与回收、失败保留现场、非 Git 目录处置和汇报格式。不含任何项目专属内容。
@@ -165,6 +165,6 @@ function normalizeQuote(raw: QuoteRecord): NormalizedQuote {
 ## 四、命令与验证
 
 - 本仓库未发现已配置的安装、运行、构建、检查或测试命令，也未发现代码、脚本或测试配置。
-- 文档内一次性规则校验：`项目初始化提示词.md` 提供 PowerShell 脚本，用于比较提示词与根 `AGENTS.md` 的规则区、检查 9 个规则小节和代码块数量，并检查同级 `CLAUDE.md`。执行目录为项目根目录，需设置实际的提示词路径。本次已在本仓库根目录执行适配路径后的脚本，结果见任务报告。
-- 消费方 Orca 运维命令：`启动主编排.md` 中记录 `orca agent installed --json`、`orca orchestration worker-start --help`、`orca orchestration run-create`、`orca terminal rename` / `orca chat rename`、`orca orchestration worker-start --spec-file`、`orca orchestration check --wait --timeout-ms 90000 --types ...`、诊断用 `worker-show` / `worker-read`、推进用 `orchestration send`、完成后的 `worker-release` / `orca worktree rm`，以及普通 `git merge`。这些不是本仓库构建或测试命令；仅在用户明确启动编排、确认 CLI 与 agent 参数传递方式并建立验收记录后执行。本次未执行这些外部命令。
+- 文档内一次性规则校验：`项目初始化提示词.md` 提供 PowerShell 脚本，用于比较提示词与根 `AGENTS.md` 的规则区、检查 9 个规则小节的顺序与示例代码块数量（Python / TypeScript 各 2 个），并检查同级 `CLAUDE.md`。执行目录为项目根目录，需设置实际的提示词路径；已在本仓库根目录执行适配路径后的脚本并核对通过。
+- 消费方 Orca 运维命令：`启动主编排.md` 中记录 `orca agent installed --json`、`orca orchestration worker-start --help`、`orca orchestration run-create`、`orca terminal rename` / `orca chat rename`、`orca orchestration worker-start --spec-file`、`orca orchestration check --wait --timeout-ms 90000 --types ...`、诊断用 `worker-show` / `worker-read`、推进用 `orchestration send`、完成后的 `worker-release` / `orca worktree rm`，以及普通 `git merge`。这些不是本仓库构建或测试命令；仅在用户明确启动编排、确认 CLI 与 agent 参数传递方式并建立验收记录后执行。本仓库未执行这些外部命令。
 - Orca 命令依赖 Orca CLI；worker 的模型由其启动环境决定。协调端不得传递模型参数、读取或修改模型配置；确认模型配置不是派发前置条件，worker 启动后反馈模型配置错误时按流程保留现场并报告。
