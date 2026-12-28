@@ -33,6 +33,7 @@ PROJECT_DOC       = AGENTS.md          # CLAUDE.md 只是指向 AGENTS.md 的指
 WORKER_AGENT      = <你的 Orca agent id，如 codex / opencode2 / claude / ...>
 REVIEW_REPORT_DIR = D:\0-development\projects\dada-study-agent\.tmp\code-reviews   # 已在 .gitignore:39
 RUN_OBJECTIVE     = dada-study-agent 全目录代码审查与模块知识库重建
+QUALITY_REF       = auto-resolve       # 按第一层提示词同目录解析示例文档
 base ref          = feat/integration-testing（HEAD 5112c46）
 ```
 
