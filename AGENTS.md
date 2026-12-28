@@ -5,7 +5,7 @@
 - 项目名称：`global_prompts`，依据仓库目录名推断；未找到 README 或包清单确认正式名称。
 - 项目用途与当前范围：维护供 AI 工作流使用的 Markdown 提示词，作为跨项目复用的公共提示词库。目前包括项目指导文档初始化流程、Orca 通用主编排流程、单元测试审核与清理，以及**第一层公共提示词**「目录代码审查与模块知识库」（`目录代码审查L1_主编排.md`）；其他目标或消费方待确定。
 - 本仓库自身的技术栈与运行环境：仓库内容为 Markdown 文档；未发现源代码、依赖清单、构建配置或仓库自身的程序运行环境，应用框架不适用。
-- 文档所描述的消费方运行环境：`启动主编排.md` 描述 Orca CLI 协调工作流，涉及 Git worktree、PowerShell 环境变量以及 worker 启动环境的模型配置，消费方默认值为 `WORKER_AGENT=command-code`、`WORKER_WORKTREE=new-child`、`SNAPSHOT_DIR=tests/testdata/snapshots`；`单元测试审核与清理提示词（试用）.md` 的任务配置默认 `MODE=audit`、`WORKER_AGENT=codex`、`MAX_WORKERS=3`。这些不代表本仓库自身环境。
+- 文档所描述的消费方运行环境：`启动主编排.md` 描述 Orca CLI 协调工作流，涉及 Git worktree、PowerShell 环境变量以及 worker 启动环境的模型配置，消费方默认值为 `WORKER_AGENT=command-code`、`WORKER_WORKTREE=new-child`、`SNAPSHOT_DIR=tests/testdata/snapshots`；`单元测试审核与清理提示词（试用）.md` 的任务配置默认 `MODE=audit`、`WORKER_AGENT=command-code`、`MAX_WORKERS=3`。这些不代表本仓库自身环境。
 - 主要入口与文档关系：`项目初始化提示词.md` 是生成项目 `AGENTS.md` / `CLAUDE.md` 的流程入口，其规则区是本指南规则区的上游母本；`启动主编排.md` 是 Orca 协调流程入口，说明任务派发、等待、验收和回收；`单元测试审核与清理提示词（试用）.md` 是单元测试审核与清理的 Orca 主编排入口；`目录代码审查L1_主编排.md` 是**第一层公共提示词**，定义目录审查编排的通用流程，项目专属内容（单元组划分、路径、base ref、已知事实）拆到同目录的 `目录审查单元组划分_示例_dada-study-agent.md` 实例文件，`示例_高质量模块文档_web-src-api.md` 是其质量基线示例。`CLAUDE.md` 仅通过 `@AGENTS.md` 引用本指南，不能替代本指南独立使用。
 - 项目特有约束与已知限制：
   - 初始化提示词要求规则区原样写入生成项目的根 `AGENTS.md`；修改规则时，要同步维护母本及所有已生成项目中的规则区。
@@ -25,7 +25,7 @@
 - `项目初始化提示词.md`：项目指导文档初始化入口及规则区母本。规定项目事实核查、逐目录文档覆盖、敏感信息限制、规则逐字复制及校验脚本。
 - `单元测试审核与清理提示词（试用）.md`：可跨项目复用的 Orca 主编排提示词，面向 Python 并可按现有工具调整。配置目标项目、audit/cleanup 模式、worker agent 与并发上限；规定基线先行、按模块分配独立 worktree、文件写入 owner 与共享文档冲突、依赖 DAG、后继 worktree 输入版本、Task 模板、事件处理、验收集成及回收；内含无效验证、重复场景、薄弱断言、稳定性与结构审核标准，语义清理和纯拆分分别验收。仅在用户明确启动后编排，不连接真实设备。
 - `目录代码审查L1_主编排.md`：**第一层公共提示词**，定义「目录代码审查与模块知识库」的通用编排流程。规定全局配置（7 项，均有实际消费点）、P1/P2/P3 优先级、写隔离与读不隔离的区别、`current` 仅限单 Task、待命闸门、启动序列（Run → 基线 → 单元组 → G0 门 → worktree → Task → 派发）、审查单元组划分与并行/串行规则、预创建 worktree 校验、Task 规格模板与命令序列、`PROJECT_DOC` 的 C1-C4 核心区块与条件区块、渐进更新与重建、符号锚点（不写行号）、索引与审查结论物理分离、单 Task 验收判据、合并与回收、失败保留现场、非 Git 目录处置和汇报格式。不含任何项目专属内容。
-- `目录审查单元组划分_示例_dada-study-agent.md`：第一层提示词的**项目实例**。给出 dada-study-agent 的 15 个单元组划分（组名、目录、模块边界理由、区块集合、文件数、已有文档）与可直接替换的全局配置（`REVIEW_ROOT`、base ref、报告目录）及 9 条必须登记不得自行处置的已知事实。换项目时以同结构新建实例文件，不修改第一层。
+- `目录审查单元组划分_示例_dada-study-agent.md`：第一层提示词的**项目实例**。给出 dada-study-agent 的 15 个单元组划分（组名、目录、模块边界理由、区块集合、文件数、已有文档）与可直接替换的 7 项全局配置（含 `REVIEW_ROOT`、`REVIEW_REPORT_DIR`）、base ref 及 9 条必须登记不得自行处置的已知事实。换项目时以同结构新建实例文件，不修改第一层。
 - `示例_高质量模块文档_web-src-api.md`：**质量基线示例**，取自 dada-study-agent 仓库 `transcript-memory-map` worktree 的 `web/src/api/AGENTS.md`（经目录审查产出）。对应第一层 8.1 的「质量基线 Q1-Q7」，由全局配置 `QUALITY_REF` 解析为绝对路径引用（默认解析为第一层同目录下的该文件；不可读时降级，不阻塞派发）。文中路径均相对 dada-study-agent 仓库。
 - `docs/`：技术说明与调研资料，不是提示词正文。含 `目录代码审查主编排提示词_技术说明.md`，记录第一层提示词的 Orca 版本依赖、参数实测状态与升级后复核清单；以及 `海外AI编程_月付额度套餐_调研.md`，调研海外固定月费 AI 编程额度套餐。目录详情见 `docs/AGENTS.md`。
 - `.gitignore`：Git 忽略配置，排除 CommandCode 本地状态目录 `.commandcode/`。
@@ -166,5 +166,5 @@ function normalizeQuote(raw: QuoteRecord): NormalizedQuote {
 
 - 本仓库未发现已配置的安装、运行、构建、检查或测试命令，也未发现代码、脚本或测试配置。
 - 文档内一次性规则校验：`项目初始化提示词.md` 提供 PowerShell 脚本，用于比较提示词与根 `AGENTS.md` 的规则区、检查 9 个规则小节的顺序与示例代码块数量（Python / TypeScript 各 2 个），并检查同级 `CLAUDE.md`。执行目录为项目根目录，需设置实际的提示词路径；已在本仓库根目录执行适配路径后的脚本并核对通过。
-- 消费方 Orca 运维命令：`启动主编排.md` 中记录 `orca agent installed --json`、`orca orchestration worker-start --help`、`orca orchestration run-create`、`orca terminal rename` / `orca chat rename`、`orca orchestration worker-start --spec-file`、`orca orchestration check --wait --timeout-ms 90000 --types ...`、诊断用 `worker-show` / `worker-read`、推进用 `orchestration send`、完成后的 `worker-release` / `orca worktree rm`，以及普通 `git merge`。这些不是本仓库构建或测试命令；仅在用户明确启动编排、确认 CLI 与 agent 参数传递方式并建立验收记录后执行。本仓库未执行这些外部命令。
+- 消费方 Orca 运维命令：`启动主编排.md` 中记录 `orca agent installed --json`、`orca orchestration worker-start --help`、`orca orchestration run-create`、`orca terminal rename` / `orca chat rename`、`orca orchestration worker-start --spec-file`、`orca orchestration check --wait --timeout-ms 90000 --types ...`、诊断用 `orca orchestration worker-show` / `orca orchestration worker-read`、推进用 `orca orchestration send`、完成后的 `orca orchestration worker-release` / `orca worktree rm`，以及普通 `git merge`。这些不是本仓库构建或测试命令；仅在用户明确启动编排、确认 CLI 与 agent 参数传递方式并建立验收记录后执行。本仓库未执行这些外部命令。
 - Orca 命令依赖 Orca CLI；worker 的模型由其启动环境决定。协调端不得传递模型参数、读取或修改模型配置；确认模型配置不是派发前置条件，worker 启动后反馈模型配置错误时按流程保留现场并报告。
